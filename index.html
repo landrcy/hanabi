@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HANABI — 1733 Sumida River Woodblock Fireworks</title>
+  <meta name="description" content="Launch traditional Edo Kiku, Yanagi, Botan, and Senrin firework shells over Hiroshige's Ryogoku Bridge. Detonate at golden apogee to ignite sympathy lantern chains and hear the crowd shout Tamaya!" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Washi Paper & Indigo Woodblock Header -->
+    <header class="edo-header">
+      <div class="title-seal">
+        <span class="hanko-stamp" aria-hidden="true">花</span>
+        <div class="title-text">
+          <h1>HANABI</h1>
+          <span class="sub-tag">RYŌGOKU · 1733</span>
+        </div>
+      </div>
+
+      <div class="festival-stats">
+        <div class="stat-pill">
+          <span class="stat-lbl">SCORE</span>
+          <span class="stat-val gold" id="hud-score">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-lbl">CHAIN</span>
+          <span class="stat-val vermilion" id="hud-chain">1×</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-lbl">APEX</span>
+          <span class="stat-val" id="hud-apex">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-lbl" id="hud-timer-lbl">TIME</span>
+          <span class="stat-val" id="hud-timer">90s</span>
+        </div>
+      </div>
+
+      <div class="header-btns">
+        <button id="btn-sound" class="washi-btn" title="Toggle Hirajoshi Audio (M)">SOUND ON</button>
+        <button id="btn-mode" class="washi-btn" title="Switch Festival / Zen Mode">FESTIVAL</button>
+        <button id="btn-reset" class="washi-btn" title="Restart Night (R)">RESET</button>
+      </div>
+    </header>
+
+    <!-- Main Hiroshige Woodblock Sky & Sumida River Canvas -->
+    <main class="print-frame">
+      <div class="washi-mat">
+        <canvas id="hanabi-canvas" aria-label="Sumida River Edo Fireworks Canvas"></canvas>
+
+        <!-- Vertical Edo Title Cartouche (subtle top-right stamp) -->
+        <div class="edo-cartouche" aria-hidden="true">
+          <span>両</span><span>国</span><span>花</span><span>火</span>
+        </div>
+
+        <!-- Translucent Title Overlay over Live Animated River & Fireworks Preview -->
+        <div id="title-overlay" class="edo-overlay">
+          <div class="overlay-kicker">RYŌGOKU KAWABIRAKI · SUMIDA RIVER · EDO 1733</div>
+          <h2 class="overlay-title">HANABI</h2>
+          <p class="overlay-desc">
+            Click or tap anywhere in the Prussian-indigo night sky to launch bamboo mortar shells from the Sumida barges.
+            Press <strong>SPACE</strong> (or tap the rising star) at its <strong>Golden Apogee</strong> for a wider bloom,
+            and ignite drifting <strong>Sky Lanterns</strong> &amp; <strong>Spirit Cranes</strong> into cascading <em>Tamaya!</em> combos.
+          </p>
+
+          <div class="mode-row" role="group" aria-label="Game Mode">
+            <button id="pick-festival" class="mode-chip active" data-mode="festival">FESTIVAL (90s)</button>
+            <button id="pick-zen" class="mode-chip" data-mode="zen">ZEN SANDBOX</button>
+          </div>
+
+          <div class="key-strip">
+            <span><kbd>CLICK / TAP</kbd> Launch Shell</span>
+            <span><kbd>SPACE</kbd> Detonate at Golden Apex</span>
+            <span><kbd>1</kbd>–<kbd>4</kbd> Shell Type</span>
+          </div>
+
+          <div class="best-line" id="title-best">
+            Festival High Score: <strong>0</strong> · Best Chain: <strong>0×</strong>
+          </div>
+
+          <button id="btn-start" class="vermilion-launch-btn">LIGHT THE NIGHT</button>
+        </div>
+
+        <!-- Festival Finale Summary Overlay -->
+        <div id="finale-overlay" class="edo-overlay hidden">
+          <div class="overlay-kicker">RYŌGOKU BRIDGE APPLAUDS · TAMAYA! KAGIYA!</div>
+          <h2 class="overlay-title" id="finale-rank">MASTER HANABI-SHI</h2>
+          <p class="overlay-desc" id="finale-copy"></p>
+          <div class="finale-grid" id="finale-grid"></div>
+          <div class="finale-actions">
+            <button id="btn-play-again" class="vermilion-launch-btn">LAUNCH AGAIN</button>
+            <button id="btn-go-zen" class="washi-btn">ZEN SANDBOX</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Edo Artisan Shell Palette & Apogee Trigger Bar -->
+    <footer class="shell-rack">
+      <div class="shell-group" role="group" aria-label="Firework Shell Type">
+        <button class="shell-btn active" data-shell="kiku" title="Wide symmetrical Chrysanthemum bloom (1)">
+          <span class="swatch kiku"></span>
+          <span class="sh-name">KIKU</span>
+          <kbd>1</kbd>
+        </button>
+        <button class="shell-btn" data-shell="yanagi" title="Slow drooping Willow ember rain (2)">
+          <span class="swatch yanagi"></span>
+          <span class="sh-name">YANAGI</span>
+          <kbd>2</kbd>
+        </button>
+        <button class="shell-btn" data-shell="botan" title="Fast dual-ring Vermilion & Jade Peony (3)">
+          <span class="swatch botan"></span>
+          <span class="sh-name">BOTAN</span>
+          <kbd>3</kbd>
+        </button>
+        <button class="shell-btn" data-shell="senrin" title="5-petal Thousand Flowers cluster burst (4)">
+          <span class="swatch senrin"></span>
+          <span class="sh-name">SENRIN</span>
+          <kbd>4</kbd>
+        </button>
+      </div>
+
+      <button id="btn-detonate" class="apex-trigger-btn" title="Detonate rising shell at Golden Apogee (Space)">
+        ✦ BURST AT APEX <kbd>SPACE</kbd>
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
